@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   env_utils2.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ancanale <ancanale@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/10/02 10:47:55 by ancanale          #+#    #+#             */
+/*   Updated: 2025/10/06 09:48:54 by ancanale         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "minishell.h"
 
 void	add_entries(t_cmd *cmd, char *new_entry)
@@ -57,6 +69,7 @@ int	export_single_var(t_cmd *cmd, char *arg)
 	char	*equal_pos;
 	char	*name;
 	char	*value;
+	char	*declared_entry;
 
 	equal_pos = ft_strchr(arg, '=');
 	if (equal_pos)
@@ -70,10 +83,9 @@ int	export_single_var(t_cmd *cmd, char *arg)
 	{
 		if (find_env_index(cmd->envp, arg) == -1)
 		{
-			ft_putstr_fd("minishell: export: ", 2);
-			ft_putstr_fd(arg, 2);
-			ft_putstr_fd(": not found\n", 2);
-			return (1);
+			declared_entry = ft_strdup(arg);
+			if (declared_entry)
+				add_entries(cmd, declared_entry);
 		}
 	}
 	return (0);
@@ -105,8 +117,7 @@ static char	**create_new_env_array(char **old_env, int index_to_remove)
 			free(old_env[i]);
 		i++;
 	}
-	new_env[j] = NULL;
-	return (new_env);
+	return (new_env[j] = NULL, new_env);
 }
 
 void	remove_env_var(t_cmd *cmd, char *name)

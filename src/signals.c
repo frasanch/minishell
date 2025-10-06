@@ -3,15 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   signals.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: frasanch <frasanch@student.42malaga.com    +#+  +:+       +#+        */
+/*   By: ancanale <ancanale@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 10:17:45 by frasanch          #+#    #+#             */
-/*   Updated: 2025/10/02 10:30:30 by frasanch         ###   ########.fr       */
+/*   Updated: 2025/10/02 10:48:50 by ancanale         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
-//here
+
 static void	sigint_handler(int sig)
 {
 	(void)sig;

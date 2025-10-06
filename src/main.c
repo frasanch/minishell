@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   main.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ancanale <ancanale@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/10/02 10:48:21 by ancanale          #+#    #+#             */
+/*   Updated: 2025/10/02 10:48:22 by ancanale         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "minishell.h"
 
 volatile sig_atomic_t	g_executing = 0;
@@ -20,10 +32,10 @@ static int	process_line(char *input, char ***envp_ptr)
 	else if (cmd_list)
 	{
 		g_executing = 1;
-		setup_exec_signals(); //here
+		setup_exec_signals();
 		status = executor(cmd_list);
 		g_executing = 0;
-		setup_interactive_signals(); //here
+		setup_interactive_signals();
 	}
 	free_tokens(tokens);
 	free_cmd_list(cmd_list);
@@ -41,7 +53,7 @@ int	main(int argc, char **argv, char **envp)
 	(void)argv;
 	shell_envp = copy_env(envp);
 	last_status = 0;
-	setup_interactive_signals(); //here
+	setup_interactive_signals();
 	while (1)
 	{
 		prompt = generate_prompt();
@@ -56,6 +68,5 @@ int	main(int argc, char **argv, char **envp)
 			last_status = process_line(input, &shell_envp);
 		free(input);
 	}
-	free_split(shell_envp);
-	return (last_status);
+	return (free_split(shell_envp), last_status);
 }

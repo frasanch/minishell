@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   lexer.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ancanale <ancanale@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/10/02 10:48:18 by ancanale          #+#    #+#             */
+/*   Updated: 2025/10/02 11:02:56 by ancanale         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "minishell.h"
 
 t_token_type	get_metachar_type(char c, char next)
@@ -39,7 +51,8 @@ t_token	*get_metachar_token(char **line_ptr)
 	line = *line_ptr;
 	type = get_metachar_type(line[0], line[1]);
 	len = 1;
-	if ((line[0] == '<' && line[1] == '<') || (line[0] == '>' && line[1] == '>'))
+	if ((line[0] == '<' && line[1] == '<')
+		|| (line[0] == '>' && line[1] == '>'))
 		len = 2;
 	value = ft_substr(line, 0, len);
 	*line_ptr += len;

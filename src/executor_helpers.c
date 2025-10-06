@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   executor_helpers.c                                 :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ancanale <ancanale@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/10/02 10:48:01 by ancanale          #+#    #+#             */
+/*   Updated: 2025/10/02 11:02:12 by ancanale         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "minishell.h"
 #include <fcntl.h>
 
@@ -37,7 +49,8 @@ void	handle_redirections(t_cmd *cmd, int *in_fd, int *out_fd)
 		else if (redir->type == TOKEN_REDIRECT_OUT)
 			*out_fd = open(redir->filename, O_WRONLY | O_CREAT | O_TRUNC, 0644);
 		else if (redir->type == TOKEN_REDIRECT_APPEND)
-			*out_fd = open(redir->filename, O_WRONLY | O_CREAT | O_APPEND, 0644);
+			*out_fd = open(redir->filename, O_WRONLY | O_CREAT
+					| O_APPEND, 0644);
 		else if (redir->type == TOKEN_HEREDOC)
 			*in_fd = handle_here_doc(redir->filename);
 		if (*in_fd < 0 || *out_fd < 0)
