@@ -3,16 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   process.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ancanale <ancanale@student.42.fr>          +#+  +:+       +#+        */
+/*   By: frasanch <frasanch@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 10:30:00 by ancanale          #+#    #+#             */
-/*   Updated: 2025/10/07 11:41:56 by ancanale         ###   ########.fr       */
+/*   Updated: 2025/10/14 09:46:31 by frasanch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
-
-extern volatile sig_atomic_t	g_executing;
 
 static int	execute_builtin_if_simple(t_cmd *cmd, char ***envp_ptr)
 {
@@ -27,10 +25,10 @@ static int	execute_pipeline(t_cmd *cmd_list)
 {
 	int		status;
 
-	g_executing = 1;
+	handle_global(1);
 	setup_exec_signals();
 	status = executor(cmd_list);
-	g_executing = 0;
+	handle_global(0);
 	setup_interactive_signals();
 	return (status);
 }

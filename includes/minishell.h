@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ancanale <ancanale@student.42.fr>          +#+  +:+       +#+        */
+/*   By: frasanch <frasanch@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 11:27:52 by ancanale          #+#    #+#             */
-/*   Updated: 2025/10/07 11:50:27 by ancanale         ###   ########.fr       */
+/*   Updated: 2025/10/14 09:46:11 by frasanch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,6 +77,7 @@ typedef struct s_parse_ctx
 // --- Signal Handling ---
 void			setup_interactive_signals(void);
 void			setup_exec_signals(void);
+void			handle_global(int global);
 
 // --- Function Prototypes ---
 
